@@ -34,8 +34,17 @@ api:
   encryption:
     key: rPHkRJsgC9rD6HqzuTAURUemrZYZWt0OydQiUL3fk6o=
 
-
+ota:
+  - platform: esphome
+    password: "3aa746f98f6c6b73f8e79dd7e125b4dd"
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-
+  manual_ip:
+    static_ip: 192.168.0.160
+    gateway: 192.168.0.1
+    subnet: 255.255.255.0
+  ap:
+    ssid: "Magnetometer Fallback Hotspot"
+    password: "BIIiuzujGhju"
+captive_portal:
