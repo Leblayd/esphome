@@ -2,7 +2,6 @@ esp32:
   variant: ESP32
 
 substitutions:
-  name: magnetometer
   # For water one of: CCF, ft³, gal, L, m³
   # For gas one of: CCF, ft³, m³
   # For better accuracy avoid using large units like CCF and m³.
@@ -30,8 +29,7 @@ packages:
     # files: [esphome-water-meter.yaml, mlx90393.yaml]
     refresh: 0s
 esphome:
-  name: ${name}
-  name_add_mac_suffix: false
+  name: magnetometer
 api:
   encryption:
     key: Qrkjj83glboV7ESu4EDMVrj9pKPx5tvOTE0E4aFX3NU=
