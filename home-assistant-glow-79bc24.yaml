@@ -1,0 +1,15 @@
+substitutions:
+  name: home-assistant-glow-79bc24
+packages:
+  klaasnicolaas.home-assistant-glow: github://klaasnicolaas/home-assistant-glow/home-assistant-glow/esp32.yaml@main
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+api:
+  encryption:
+    key: +1+1n1B8SWiXKMco7vIY2inAkNlLWiXTyZvRvj21tL0=
+
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
