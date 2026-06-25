@@ -2,6 +2,7 @@ esp32:
   variant: ESP32
 
 substitutions:
+  name: asd
   # For water one of: CCF, ft³, gal, L, m³
   # For gas one of: CCF, ft³, m³
   # For better accuracy avoid using large units like CCF and m³.
