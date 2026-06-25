@@ -40,4 +40,4 @@ wifi:
   password: !secret wifi_password
 
 esp32:
-  board: wemos_d1_mini32
+  variant: ESP32
