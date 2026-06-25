@@ -1,0 +1,15 @@
+substitutions:
+  name: magnetometer
+packages:
+  klaasnicolaas.home-assistant-glow: github://klaasnicolaas/home-assistant-glow/home-assistant-glow/esp32.yaml@main
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+api:
+  encryption:
+    key: Qrkjj83glboV7ESu4EDMVrj9pKPx5tvOTE0E4aFX3NU=
+
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
