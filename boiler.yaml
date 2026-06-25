@@ -1,0 +1,135 @@
+esphome:
+  name: boiler
+  friendly_name: Boiler
+
+esp8266:
+  board: d1_mini
+
+
+opentherm:
+  in_pin: 4
+  out_pin: 5
+  dhw_enable: false    # Note that when we specify an input in hub config with a static value, it can't be
+                    # changed without uploading new firmware. If you want to be able to turn things on or off,
+                    # use a switch (see the ch_enable switch below).
+                    # Also note that when we define an input as a switch (or use other platform), we don't need
+                    # to set it at hub level.
+output:
+  - platform: opentherm
+    t_set:
+      id: t_set
+      min_value: 20
+      max_value: 63
+      zero_means_zero: true
+sensor:
+  - platform: opentherm
+    rel_mod_level:
+      name: "Modulation"
+    ch_pressure:
+      name: "Water pressure"
+    t_boiler:
+      name: "Water temperature"
+    t_ret:
+      name: "Return water temperature"
+    # ch_pump_starts:
+    #   name: "CH Pump Starts"
+    # dhw_pump_valve_starts:
+    #   name: "DHW Pump Starts"
+    t_dhw: 
+      name: "Hot water temperature"
+    dhw_flow_rate:
+      name: "Hot water flow rate"
+    fan_speed:
+      name: "Fan speed"
+    burner_starts:
+      name: "Burner starts"
+    device_type:
+      name: "Device type"
+    device_version:
+      name: "Device version"
+    device_id:
+      name: "Device ID"
+
+  - platform: homeassistant
+    id: ch_room_temperature
+    entity_id: sensor.home_temperature
+    filters:
+      - heartbeat: 1s
+
+number:
+  - platform: opentherm
+    t_set:
+      name: "PID temperature"
+
+binary_sensor:
+  - platform: opentherm
+    ch_active:
+      name: "Central Heating active"
+    dhw_active:
+      name: "Domestic Hot Water active"
+    flame_on:
+      name: "Flame on"
+
+    flame_fault:
+      name: "Flame fault"
+    air_pressure_fault:
+      name: "Air pressure fault"
+      entity_category: diagnostic
+    water_over_temp:
+      name: "Water overtemperature"
+      entity_category: diagnostic
+    service_request:
+      name: "Service request"
+      entity_category: diagnostic
+    fault_indication:
+      name: "Fault indication"
+      entity_category: diagnostic
+    diagnostic_indication:
+      name: "Diagnostic event"
+      entity_category: diagnostic
+    controller_pump_control_allowed:
+      name: Pump control allowed
+
+switch:
+  - platform: opentherm
+    ch_enable:
+      name: "Central Heating"
+      restore_mode: RESTORE_DEFAULT_ON
+    dhw_enable:
+      name: "Hot Water"
+      restore_mode: RESTORE_DEFAULT_ON
+    otc_active:
+      name: "Outside temperature compensation"
+
+climate:
+  - platform: pid
+    name: "Central heating"
+    heat_output: t_set
+    default_target_temperature: 21
+    sensor: ch_room_temperature
+    control_parameters: 
+      kp: 0.4
+      ki: 0.004
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "zwu/JBQC6JdR1P1L3jGzpKKTNOMgT3XjUzvQYJvPX3I="
+ota:
+  - platform: esphome
+    password: "3aa746f98f6c6b73f8e79dd7e125b4dd"
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  manual_ip:
+    static_ip: 192.168.0.160
+    gateway: 192.168.0.1
+    subnet: 255.255.255.0
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Boiler Fallback Hotspot"
+    password: "BIIiuzujGhju"
+captive_portal:
