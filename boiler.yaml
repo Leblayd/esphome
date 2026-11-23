@@ -21,15 +21,15 @@ sensor:
       data_type: u16
       entity_category: diagnostic
     t_boiler:
-      name: "Water temperature"
+      name: "Water Temperature"
     t_ret:
-      name: "Return water temperature"
+      name: "Return Water Temperature"
 
     oem_fault_code:
-      name: "OEM Fault code"
+      name: "OEM Fault Code"
       entity_category: diagnostic
     oem_diagnostic_code:
-      name: "OEM Diagnostic code"
+      name: "OEM Diagnostic Code"
       entity_category: diagnostic
 
   - platform: template
@@ -53,6 +53,26 @@ sensor:
     entity_id: sensor.home_temperature
     filters:
       - heartbeat: 30s
+
+  # testing
+  - platform: opentherm
+    max_t_set:
+      name: "Max T Set"
+    max_t_set_lb:
+      name: "Max T Set Lb"
+    max_t_set_ub:
+      name: "Max T Set Ub"
+    t_collector:
+      name: "Water temperature [Collector]"
+    t_dhw:
+      name: "Water temperature [Hot water]"
+    t_exhaust:
+      name: "Water temperature [Exhaust]"
+    t_outside:
+      name: "T Outside"
+    t_storage:
+      name: "Water temperature [Storage]"
+  # testing
 
 binary_sensor:
   - platform: opentherm
@@ -109,7 +129,6 @@ number:
       restore_value: true
       initial_value: 60
       entity_category: config
-      mode: SLIDER
       icon: "mdi:thermometer-chevron-up"
     max_t_set:
       id: max_t_set
@@ -119,7 +138,6 @@ number:
       restore_value: true
       initial_value: 50
       entity_category: config
-      mode: SLIDER
       icon: "mdi:thermometer-chevron-up"
   - platform: template
     id: pid_kp
