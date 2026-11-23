@@ -54,26 +54,6 @@ sensor:
     filters:
       - heartbeat: 30s
 
-  # testing
-  - platform: opentherm
-    max_t_set:
-      name: "Max T Set"
-    max_t_set_lb:
-      name: "Max T Set Lb"
-    max_t_set_ub:
-      name: "Max T Set Ub"
-    t_collector:
-      name: "Water temperature [Collector]"
-    t_dhw:
-      name: "Water temperature [Hot water]"
-    t_exhaust:
-      name: "Water temperature [Exhaust]"
-    t_outside:
-      name: "T Outside"
-    t_storage:
-      name: "Water temperature [Storage]"
-  # testing
-
 binary_sensor:
   - platform: opentherm
     ch_active:
