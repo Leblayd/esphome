@@ -1,6 +1,14 @@
 esphome:
   name: boiler
   friendly_name: Boiler
+  on_boot:
+    priority: -100   # after all components (incl. restored numbers) are set up
+    then:
+      - climate.pid.set_control_parameters:
+          id: pid_climate
+          kp: !lambda 'return id(pid_kp).state;'
+          ki: !lambda 'return id(pid_ki).state;'
+          kd: !lambda 'return id(pid_kd).state;'
 
 esp8266:
   board: d1_mini
