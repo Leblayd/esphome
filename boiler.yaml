@@ -39,6 +39,7 @@ sensor:
     icon: mdi:thermometer-check
     lambda: |-
       return id(t_set).state;
+
   - platform: pid
     name: "PID Climate Result"
     type: RESULT
