@@ -17,10 +17,9 @@ sensor:
       name: "Modulation"
       entity_category: diagnostic
     fan_speed:
-      name: "Fan speed"
-      data_type: "u16"
+      name: Fan speed
+      data_type: u16
       entity_category: diagnostic
-
     t_boiler:
       name: "Water temperature"
     t_ret:
@@ -43,6 +42,7 @@ sensor:
   - platform: pid
     name: "PID Climate Result"
     type: RESULT
+    entity_category: diagnostic
   - platform: pid
     name: "PID Error"
     type: ERROR
@@ -89,11 +89,14 @@ binary_sensor:
 switch:
   - platform: opentherm
     ch_enable:
-      name: "Central Heating"
+      name: Central Heating
       restore_mode: RESTORE_DEFAULT_ON
+      icon: "mdi:heating-coil"
     dhw_enable:
-      name: "Hot Water"
+      name: Hot Water
       restore_mode: RESTORE_DEFAULT_ON
+      icon: "mdi:water-pump"
+      disabled_by_default: false
     # otc_active:
     #   name: "Outside temperature compensation"
 
@@ -105,17 +108,19 @@ number:
       max_value: 60
       restore_value: true
       initial_value: 60
+      entity_category: config
+      mode: SLIDER
+      icon: "mdi:thermometer-chevron-up"
     max_t_set:
       id: max_t_set
-      name: "Max Heating setpoint"
+      name: Max Heating setpoint
       min_value: 30
       max_value: 60
       restore_value: true
       initial_value: 50
-      # on_value: # TODO
-      #   then:
-      #     - lambda: |-
-      #         id(t_set).set_max_power(x / 63.0);
+      entity_category: config
+      mode: SLIDER
+      icon: "mdi:thermometer-chevron-up"
   - platform: template
     id: pid_kp
     name: PID KP
@@ -125,6 +130,8 @@ number:
     optimistic: true
     mode: box
     restore_value: true
+    entity_category: config
+    icon: "mdi:function"
   - platform: template
     id: pid_ki
     name: PID KI
@@ -134,6 +141,8 @@ number:
     optimistic: true
     mode: box
     restore_value: true
+    entity_category: config
+    icon: "mdi:function"
   - platform: template
     id: pid_kd
     name: PID KD
@@ -143,6 +152,8 @@ number:
     optimistic: true
     mode: box
     restore_value: true
+    entity_category: config
+    icon: "mdi:function"
 button:
   - platform: template
     name: "Set PID Parameters"
@@ -155,6 +166,8 @@ button:
             return id(pid_ki).state;
           kd: !lambda |-
             return id(pid_kd).state;
+    entity_category: config
+    icon: "mdi:upload"
 
 output:
   - platform: opentherm
@@ -203,7 +216,7 @@ api:
     key: "zwu/JBQC6JdR1P1L3jGzpKKTNOMgT3XjUzvQYJvPX3I="
 ota:
   - platform: esphome
-    password: "3aa746f98f6c6b73f8e79dd7e125b4dd"
+    encryption:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
