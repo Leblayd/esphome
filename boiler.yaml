@@ -10,6 +10,7 @@ opentherm:
   out_pin: 5
   dhw_enable: false
 
+# ---------- Readable ----------
 sensor:
   - platform: opentherm
     rel_mod_level:
@@ -32,32 +33,12 @@ sensor:
       name: "OEM Diagnostic code"
       entity_category: diagnostic
 
-    ch_pressure:
-      name: "Water pressure"
-    # ch_pump_starts:
-    #   name: "CH Pump Starts"
-    # dhw_pump_valve_starts:
-    #   name: "DHW Pump Starts"
-    t_dhw: 
-      name: "Hot water temperature"
-    dhw_flow_rate:
-      name: "Hot water flow rate"
-    burner_starts:
-      name: "Burner starts"
-    device_type:
-      name: "Device type"
-    device_version:
-      name: "Device version"
-    device_id:
-      name: "Device ID"
-
   - platform: template
     name: "PID Temperature"
     unit_of_measurement: "°C"
     icon: mdi:thermometer-check
     lambda: |-
       return id(t_set).state;
-
   - platform: pid
     name: "PID Climate Result"
     type: RESULT
