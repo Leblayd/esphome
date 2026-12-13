@@ -219,7 +219,7 @@ logger:
 # Home Assistant API
 api:
   encryption:
-    key: "zwu/JBQC6JdR1P1L3jGzpKKTNOMgT3XjUzvQYJvPX3I="
+    key: !secret api_key
 ota:
   - platform: esphome
     encryption:
