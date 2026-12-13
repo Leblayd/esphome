@@ -219,7 +219,7 @@ logger:
 # Home Assistant API
 api:
   encryption:
-    key: !secret api_key
+    key: !secret boiler__api_key
 ota:
   - platform: esphome
     encryption:
