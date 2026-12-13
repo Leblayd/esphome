@@ -232,6 +232,6 @@ wifi:
     gateway: 192.168.0.1
     subnet: 255.255.255.0
   ap:
-    ssid: "Boiler Fallback Hotspot"
-    password: "BIIiuzujGhju"
+    ssid: Boiler Fallback Hotspot
+    password: !secret boiler__ap_password
 captive_portal:
